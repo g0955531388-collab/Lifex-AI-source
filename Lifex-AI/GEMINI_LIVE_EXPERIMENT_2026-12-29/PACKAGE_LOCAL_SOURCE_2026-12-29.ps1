@@ -7,17 +7,26 @@ $ErrorActionPreference = 'Stop'
 
 Write-Host ""
 Write-Host "Lifex-AI source packager — read-only"
-Write-Host "Enter the FULL path to your local Flutter project folder (the folder containing pubspec.yaml)."
-$projectPath = Read-Host "Project folder"
+Write-Host "Enter the FULL path to the TOP-LEVEL Lifex-AI repository folder."
+Write-Host "If you only have the Flutter app folder, you can select the folder containing pubspec.yaml."
+$projectPath = Read-Host "Repository/project folder"
 
 if ([string]::IsNullOrWhiteSpace($projectPath)) {
     throw "No project path was supplied. Nothing was changed."
 }
 
 $root = (Resolve-Path -LiteralPath $projectPath).Path
-$pubspec = Join-Path $root "pubspec.yaml"
-if (-not (Test-Path -LiteralPath $pubspec -PathType Leaf)) {
-    throw "pubspec.yaml was not found in the selected folder. Select the Lifex-AI Flutter project folder. Nothing was changed."
+$pubspecCandidates = @(
+    (Join-Path $root "pubspec.yaml"),
+    (Join-Path $root "Lifex-AI\\lifex_ai\\pubspec.yaml"),
+    (Join-Path $root "lifex_ai\\pubspec.yaml")
+)
+$hasPubspec = $false
+foreach ($candidate in $pubspecCandidates) {
+    if (Test-Path -LiteralPath $candidate -PathType Leaf) { $hasPubspec = $true; break }
+}
+if (-not $hasPubspec) {
+    throw "Could not find pubspec.yaml in the selected folder or standard Lifex-AI subfolders. Select the repository root or Flutter project folder. Nothing was changed."
 }
 
 $desktop = [Environment]::GetFolderPath('Desktop')
@@ -96,3 +105,4 @@ else {
 }
 
 Write-Host "The selected source folder was read only; no source files were changed."
+Write-Host "Note: this archive intentionally omits .git history, generated folders, APK/AAB outputs, archives, and common local secret/keystore files."
