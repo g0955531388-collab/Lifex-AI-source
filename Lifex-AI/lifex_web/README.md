@@ -2,20 +2,19 @@
 
 An independent, responsive web concept for **Lifex-AI Global Health Network**.
 
-## Scope
-- Standalone static web experience in `Lifex-AI/lifex_web/`.
-- Arabic RTL-first layout with a lightweight Arabic/English hero-language toggle.
-- Responsive navigation, searchable module directory, and an informational assistant modal.
-- Uses the existing repository brand seal by URL; does not modify the Flutter app or its assets.
-
-## Important implementation boundary
-This is a **visual concept / frontend prototype**. It does not authenticate users, access health records, provide clinical advice, process payments, book appointments, or connect to AI/backend services. Module cards are navigational representations, not working integrations.
+## Current structure
+- `index.html` — Arabic RTL-first landing page, responsive navigation, searchable module directory, and introductory assistant modal.
+- `module.html` — shared detail-page template that renders nine distinct module pages using the `module` query parameter.
+- Module routes currently include: `health-record`, `ai-center`, `visual-access`, `doctors-appointments`, `blood-network`, `womens-health`, `remote-monitoring`, `wallet`, and `admin`.
 
 ## Preview
-Open `index.html` in a browser or publish this folder using a static hosting service. No build step or dependency installation is required.
+Open `index.html` in a browser. Select any module card to open its dedicated detail route, for example:
+`module.html?module=health-record`.
 
-## Structure
-- `index.html` — complete responsive interface, styles, and small client-side interactions.
+No build step or dependency installation is required. The existing project seal is referenced from the repository's `main` branch by URL.
+
+## Implementation boundary
+This is a **static frontend concept**, not a connected health platform. It does not authenticate users, access health records, provide clinical advice, process payments, book appointments, connect medical devices, or call AI/backend services. The module pages describe intended roles and development requirements; they do not imply that these capabilities are implemented.
 
 ## Original app protection
-All files in this project are isolated under `Lifex-AI/lifex_web/`. No original Flutter, Android, Dart, or application configuration files are changed.
+All web work is isolated under `Lifex-AI/lifex_web/`. No original Flutter, Dart, Android, application configuration, or medical knowledge library files are changed. This branch is separate from `main` and has not been merged or deployed.
