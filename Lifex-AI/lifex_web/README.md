@@ -7,7 +7,7 @@ An independent, responsive web concept for **Lifex-AI Global Health Network**.
 - `module.html` — shared detail-page template that renders nine distinct module pages using the `module` query parameter.
 - Module routes currently include: `health-record`, `ai-center`, `visual-access`, `doctors-appointments`, `blood-network`, `womens-health`, `remote-monitoring`, `wallet`, and `admin`.
 
-## Preview
+## Engineering documents\n- [Integration blueprint](INTEGRATION_BLUEPRINT.md) — proposed architecture, security and consent rules, API candidates and delivery gates.\n- [QA and release checklist](TEST_PLAN.md) — responsive, accessibility, privacy, security and domain acceptance tests.\n\n## Preview
 Open `index.html` in a browser. Select any module card to open its dedicated detail route, for example:
 `module.html?module=health-record`.
 
