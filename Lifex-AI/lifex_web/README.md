@@ -13,7 +13,7 @@ Open `index.html` in a browser. Select any module card to open its dedicated det
 
 No build step or dependency installation is required. The existing project seal is referenced from the repository's `main` branch by URL.
 
-## Implementation boundary
+## Flutter alignment\nThe detail template includes a per-module note referencing relevant Flutter screen or feature files observed on `main`. These notes are source-level alignment references, not proof that the web portal shares runtime state or backend services with the Android app. Notable distinctions preserved from the Flutter source comments include local-only appointments, local blood-request notifications pending server integration, and explicit opt-in/visible-notification behavior for clinical monitoring.\n\n## Implementation boundary
 This is a **static frontend concept**, not a connected health platform. It does not authenticate users, access health records, provide clinical advice, process payments, book appointments, connect medical devices, or call AI/backend services. The module pages describe intended roles and development requirements; they do not imply that these capabilities are implemented.
 
 ## Original app protection
